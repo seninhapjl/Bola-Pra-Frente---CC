@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bola Pra Frente — Centro Esportivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto: #0D0D0D;
+    --preto-texto: #111111;
+    --branco: #FFFFFF;
+    --off-white: #FAF9F7;
+    --laranja: #F68B1F;
+    --laranja-escuro: #D9701A;
+    --amarelo: #FFC300;
+    --cinza: #D9D9D9;
+    --cinza-texto: #6b6b6b;
+    --display: 'Anton', sans-serif;
+    --label: 'Bebas Neue', sans-serif;
+    --body: 'Montserrat', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--body);
+    color: var(--preto-texto);
+    background: var(--off-white);
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1240px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family: var(--label);
+    letter-spacing:.14em;
+    font-size:15px;
+    color:var(--laranja);
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:3px;
+    background:var(--laranja);
+    display:inline-block;
+    border-radius:2px;
+  }
+  h1,h2,h3{font-family:var(--display); text-transform:uppercase; line-height:.98; letter-spacing:.01em;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--label);
+    letter-spacing:.06em;
+    font-size:18px;
+    padding:16px 30px;
+    border-radius:100px;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-primary{background:var(--laranja); color:var(--preto);}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 14px 30px -10px rgba(246,139,31,.6);}
+  .btn-outline{border-color:var(--branco); color:var(--branco); background:transparent;}
+  .btn-outline:hover{background:var(--branco); color:var(--preto);}
+  .btn-outline-dark{border-color:var(--preto); color:var(--preto); background:transparent;}
+  .btn-outline-dark:hover{background:var(--preto); color:var(--branco);}
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed; top:0; left:0; width:100%; z-index:100;
+    padding:22px 0;
+    transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  header .container{display:flex; align-items:center; justify-content:space-between;}
+  header.scrolled{
+    background:rgba(13,13,13,.92);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    box-shadow:0 6px 24px rgba(0,0,0,.25);
+  }
+  .logo-mark{display:flex; align-items:center; gap:12px;}
+  .logo-badge{width:46px;height:46px;border-radius:50%; position:relative; flex-shrink:0;}
+  .logo-badge svg{width:100%;height:100%;}
+  .logo-text{font-family:var(--display); color:var(--branco); font-size:19px; letter-spacing:.02em; line-height:1;}
+  .logo-text span{color:var(--laranja);}
+  nav ul{display:flex; gap:36px;}
+  nav a{
+    font-family:var(--label); letter-spacing:.06em; font-size:16px;
+    color:var(--branco); position:relative; padding:4px 0;
+  }
+  nav a::after{
+    content:""; position:absolute; left:0; bottom:-2px; height:2px; width:0;
+    background:var(--laranja); transition:width .3s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:22px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:var(--preto);
+    color:var(--branco);
+    display:flex; align-items:center;
+    padding-top:140px; padding-bottom:100px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 82% 18%, rgba(246,139,31,.22), transparent 60%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0px, rgba(255,255,255,.035) 1px, transparent 1px, transparent 68px);
+    pointer-events:none;
+  }
+  .hero-stripe{
+    position:absolute; top:0; right:-10%; width:60%; height:100%;
+    background:linear-gradient(180deg, rgba(246,139,31,.16), rgba(246,139,31,.02));
+    clip-path:polygon(38% 0, 100% 0, 100% 100%, 8% 100%);
+    pointer-events:none;
+  }
+  .hero .container{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.25fr .95fr; gap:56px; align-items:center;
+  }
+  .hero-title{
+    font-size:clamp(52px, 8vw, 104px);
+    color:var(--branco);
+  }
+  .hero-title .accent{color:var(--laranja); display:block;}
+  .hero-sub{
+    font-family:var(--body); font-weight:500; font-size:18px; line-height:1.7;
+    color:#c8c8c8; max-width:460px; margin:26px 0 36px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px;}
+  .hero-stats{display:flex; gap:38px; flex-wrap:wrap;}
+  .hero-stats div strong{font-family:var(--display); font-size:30px; color:var(--laranja); display:block;}
+  .hero-stats div span{font-family:var(--label); letter-spacing:.05em; font-size:13px; color:#9d9d9d;}
+
+  /* badge / signature emblem */
+  .hero-emblem{position:relative; width:100%; max-width:420px; aspect-ratio:1/1; margin:0 auto;}
+  .emblem-ring{
+    position:absolute; inset:0; border-radius:50%;
+    border:3px solid var(--branco);
+  }
+  .emblem-ring::after{
+    content:""; position:absolute; inset:14px; border-radius:50%;
+    border:6px solid var(--laranja);
+  }
+  .emblem-core{
+    position:absolute; inset:30px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #1c1c1c, #050505 70%);
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column;
+    box-shadow:inset 0 0 60px rgba(0,0,0,.7);
+  }
+  .emblem-core h3{color:var(--branco); font-size:clamp(30px,4vw,40px); letter-spacing:.02em;}
+  .emblem-core h3 span{color:var(--laranja);}
+  .emblem-core p{font-family:var(--label); color:var(--amarelo); letter-spacing:.18em; font-size:13px; margin-top:6px;}
+  .speed-lines{position:absolute; inset:0; animation:spin 22s linear infinite;}
+  @media (prefers-reduced-motion: reduce){ .speed-lines{animation:none;} }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  .hero-emblem-orbit{
+    position:absolute; width:14px; height:14px; background:var(--laranja); border-radius:50%;
+    top:6%; left:50%; box-shadow:0 0 16px 4px rgba(246,139,31,.7);
+    animation:orbit 6s linear infinite;
+  }
+  @keyframes orbit{
+    from{ transform:rotate(0deg) translateX(200px) rotate(0deg); }
+    to{ transform:rotate(360deg) translateX(200px) rotate(-360deg); }
+  }
+  @media (prefers-reduced-motion: reduce){ .hero-emblem-orbit{animation:none;} }
+
+  .scroll-cue{
+    position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    color:#8c8c8c; font-family:var(--label); letter-spacing:.12em; font-size:12px;
+    z-index:2;
+  }
+  .scroll-cue .line{width:1px; height:34px; background:linear-gradient(#F68B1F, transparent); animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+  /* ===== SECTION GENERIC ===== */
+  section{padding:120px 0; position:relative;}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(34px,4.6vw,54px); color:var(--preto-texto);}
+  .section-head p{font-family:var(--body); color:var(--cinza-texto); font-size:17px; margin-top:18px; line-height:1.7;}
+  .light-on-dark .section-head h2, .light-on-dark .section-head p{color:var(--branco);}
+  .light-on-dark .section-head p{color:#bcbcbc;}
+
+  /* ===== SERVICES GRID ===== */
+  .services{background:var(--off-white);}
+  .service-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;
+  }
+  .service-card{
+    background:var(--branco);
+    border:1px solid #ECE9E3;
+    border-radius:22px;
+    padding:34px 28px;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    position:relative; overflow:hidden;
+  }
+  .service-card::before{
+    content:""; position:absolute; top:0; left:0; height:5px; width:100%;
+    background:var(--laranja); transform:scaleX(0); transform-origin:left;
+    transition:transform .35s ease;
+  }
+  .service-card:hover{transform:translateY(-8px); box-shadow:0 22px 44px -18px rgba(17,17,17,.22); border-color:transparent;}
+  .service-card:hover::before{transform:scaleX(1);}
+  .service-icon{
+    width:58px; height:58px; border-radius:16px;
+    background:#111111; display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px;
+  }
+  .service-icon svg{width:28px;height:28px; stroke:var(--laranja);}
+  .service-card h3{font-family:var(--label); font-size:24px; letter-spacing:.02em; margin-bottom:10px; text-transform:none;}
+  .service-card p{font-size:14.5px; color:var(--cinza-texto); line-height:1.6;}
+  .service-card.wide{grid-column:span 1;}
+
+  /* ===== ESTRUTURA (dark band) ===== */
+  .estrutura{
+    background:var(--preto); color:var(--branco);
+    clip-path:polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%);
+    margin:-40px 0;
+    padding:160px 0 180px;
+  }
+  .estrutura-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+    background:#232323; border-radius:20px; overflow:hidden;
+  }
+  .estrutura-item{
+    background:var(--preto);
+    padding:40px 24px;
+    text-align:center;
+    transition:background .3s ease;
+  }
+  .estrutura-item:hover{background:#1a1a1a;}
+  .estrutura-item svg{width:34px;height:34px; stroke:var(--amarelo); margin:0 auto 18px;}
+  .estrutura-item h4{font-family:var(--label); font-size:19px; letter-spacing:.04em;}
+
+  /* ===== ESCOLINHA (split) ===== */
+  .escolinha{background:var(--off-white);}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:28px; overflow:hidden;}
+  .split-media{
+    background:linear-gradient(155deg, var(--laranja), #ffb15c 60%, var(--amarelo));
+    position:relative; min-height:440px; display:flex; align-items:center; justify-content:center;
+  }
+  .split-media .badge-mini{
+    width:230px; height:230px; border-radius:50%;
+    background:var(--preto); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:10px solid rgba(255,255,255,.85); box-shadow:0 30px 60px -18px rgba(0,0,0,.4);
+  }
+  .badge-mini strong{font-family:var(--display); color:var(--branco); font-size:28px;}
+  .badge-mini span{font-family:var(--label); color:var(--laranja); letter-spacing:.12em; font-size:12px; margin-top:6px;}
+  .split-media::after{
+    content:"⚽"; position:absolute; font-size:70px; opacity:.18; bottom:24px; left:24px;
+  }
+  .split-text{background:var(--preto); color:var(--branco); padding:70px 60px; display:flex; flex-direction:column; justify-content:center;}
+  .split-text h2{font-size:clamp(30px,4vw,44px); margin-bottom:20px;}
+  .split-text p{font-family:var(--body); color:#c6c6c6; line-height:1.75; margin-bottom:14px; font-size:16px;}
+  .split-text ul{margin-top:18px; display:flex; flex-direction:column; gap:12px;}
+  .split-text li{display:flex; gap:12px; align-items:flex-start; font-size:14.5px; color:#dcdcdc;}
+  .split-text li .dot{width:8px;height:8px;border-radius:50%;background:var(--laranja); margin-top:6px; flex-shrink:0;}
+  .split-text .btn{margin-top:30px; align-self:flex-start;}
+
+  /* ===== EVENTOS ===== */
+  .eventos{background:var(--branco);}
+  .eventos-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:center;}
+  .eventos-cards{display:grid; gap:18px;}
+  .eventos-card{
+    display:flex; gap:18px; align-items:flex-start;
+    padding:22px; border-radius:18px; background:var(--off-white); border:1px solid #ECE9E3;
+  }
+  .eventos-card .num{font-family:var(--display); font-size:30px; color:var(--laranja);}
+  .eventos-card h4{font-family:var(--label); font-size:19px; margin-bottom:6px; letter-spacing:.03em;}
+  .eventos-card p{font-size:14px; color:var(--cinza-texto); line-height:1.6;}
+
+  /* ===== CTA STRIPE ===== */
+  .cta-stripe{
+    background:var(--laranja); color:var(--preto);
+    padding:90px 0;
+    position:relative; overflow:hidden;
+  }
+  .cta-stripe::before{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(0,0,0,.05) 0 2px, transparent 2px 60px);
+  }
+  .cta-stripe .container{position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;}
+  .cta-stripe h2{font-size:clamp(32px,5vw,58px); max-width:640px;}
+  .cta-stripe-actions{display:flex; gap:16px; flex-wrap:wrap;}
+  .cta-stripe .btn-primary{background:var(--preto); color:var(--branco);}
+  .cta-stripe .btn-primary:hover{box-shadow:0 14px 30px -10px rgba(0,0,0,.5);}
+
+  /* ===== HORARIOS ===== */
+  .horarios{background:var(--off-white);}
+  .horarios-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;}
+  .horario-card{
+    background:var(--branco); border:1px solid #ECE9E3; border-radius:18px; padding:26px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .horario-card .day{font-family:var(--label); font-size:18px; letter-spacing:.03em;}
+  .horario-card .time{font-family:var(--body); font-weight:700; color:var(--laranja); font-size:15px;}
+
+  /* ===== SOCIAL / INSTAGRAM STRIP ===== */
+  .social{background:var(--preto); color:var(--branco);}
+  .social-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:50px; flex-wrap:wrap; gap:20px;}
+  .social-handle{display:flex; align-items:center; gap:14px;}
+  .social-handle .ring{
+    width:56px;height:56px;border-radius:50%;
+    background:conic-gradient(from 220deg, var(--laranja), var(--amarelo), var(--laranja));
+    display:flex; align-items:center; justify-content:center; padding:3px;
+  }
+  .social-handle .ring div{width:100%;height:100%;border-radius:50%;background:var(--preto); display:flex;align-items:center;justify-content:center; font-family:var(--display); color:var(--laranja); font-size:20px;}
+  .social-handle strong{font-family:var(--label); font-size:20px; letter-spacing:.02em; display:block;}
+  .social-handle span{font-size:13px; color:#999;}
+  .post-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .post{
+    aspect-ratio:4/5; border-radius:16px; overflow:hidden; position:relative;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:18px; transition:transform .35s ease;
+  }
+  .post:hover{transform:translateY(-6px);}
+  .post h5{font-family:var(--display); font-size:22px; line-height:1.02; color:var(--branco); text-shadow:0 2px 10px rgba(0,0,0,.3);}
+  .post .stripe{
+    background:var(--laranja); color:var(--preto); font-family:var(--label);
+    letter-spacing:.05em; font-size:13px; padding:8px 12px; border-radius:8px; align-self:flex-start;
+  }
+  .post.p1{background:linear-gradient(160deg,#2a2a2a,#0d0d0d 70%);}
+  .post.p2{background:linear-gradient(160deg,var(--laranja),#c96a10 75%);}
+  .post.p3{background:linear-gradient(160deg,#1c1c1c,#000);}
+  .post.p4{background:linear-gradient(160deg,var(--amarelo),#e0a400 75%);}
+  .post.p4 h5, .post.p4 .stripe{color:var(--preto);}
+  .post.p4 .stripe{background:var(--preto); color:var(--branco);}
+
+  /* ===== FOOTER ===== */
+  footer{background:#080808; color:#ababab; padding:80px 0 30px;}
+  .footer-top{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.1fr; gap:50px; padding-bottom:60px; border-bottom:1px solid #232323;}
+  .footer-brand .logo-text{margin-bottom:16px;}
+  .footer-brand p{font-size:14px; line-height:1.7; max-width:280px; color:#8f8f8f;}
+  .footer-col h5{font-family:var(--label); color:var(--branco); letter-spacing:.06em; font-size:15px; margin-bottom:18px;}
+  .footer-col ul{display:flex; flex-direction:column; gap:12px;}
+  .footer-col a{font-size:14px; color:#9c9c9c; transition:color .25s;}
+  .footer-col a:hover{color:var(--laranja);}
+  .footer-bottom{padding-top:26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:13px; color:#6f6f6f;}
+  .footer-socials{display:flex; gap:12px;}
+  .footer-socials a{
+    width:38px;height:38px;border-radius:50%; border:1px solid #2b2b2b;
+    display:flex; align-items:center; justify-content:center; transition:all .25s;
+  }
+  .footer-socials a:hover{background:var(--laranja); border-color:var(--laranja);}
+  .footer-socials svg{width:16px;height:16px; stroke:#ccc;}
+  .footer-socials a:hover svg{stroke:#111;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 980px){
+    nav{display:none;}
+    .hero .container{grid-template-columns:1fr; text-align:center;}
+    .hero-actions, .hero-stats{justify-content:center;}
+    .hero-sub{margin-left:auto; margin-right:auto;}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .estrutura-grid{grid-template-columns:repeat(2,1fr);}
+    .split{grid-template-columns:1fr;}
+    .split-text{padding:50px 34px;}
+    .eventos-grid{grid-template-columns:1fr;}
+    .post-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .container{padding:0 20px;}
+    section{padding:80px 0;}
+    .service-grid{grid-template-columns:1fr;}
+    .estrutura-grid{grid-template-columns:1fr;}
+    .post-grid{grid-template-columns:1fr 1fr;}
+    .footer-top{grid-template-columns:1fr;}
+    .cta-stripe .container{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="siteHeader">
+  <div class="container">
+    <a href="#" class="logo-mark">
+      <span class="logo-badge">
+        <svg viewBox="0 0 60 60" fill="none">
+          <circle cx="30" cy="30" r="28" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="30" cy="30" r="22" stroke="#F68B1F" stroke-width="4"/>
+          <path d="M14 34 C22 30, 38 30, 46 26" stroke="#F68B1F" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 40 C22 36, 38 36, 46 32" stroke="#FFC300" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+        </svg>
+      </span>
+      <span class="logo-text">BOLA<br>PRA <span>FRENTE</span></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#estrutura">Estrutura</a></li>
+        <li><a href="#escolinha">Escolinha</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#horarios">Horários</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://www.google.com" target="_blank" rel="noopener" class="btn btn-primary">Vem Jogar!</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-stripe"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">Centro Esportivo Completo</div>
+      <h1 class="hero-title">DESAFIO<span class="accent">LANÇADO.</span></h1>
+      <p class="hero-sub">Futebol, campo sintético, quadra de areia, beach tennis e vôlei em um só lugar. Chame o time, reserve sua quadra e vem comemorar com a gente — a estrutura tá pronta pro seu jogo.</p>
+      <div class="hero-actions">
+        <a href="https://www.google.com" target="_blank" rel="noopener" class="btn btn-primary">Monte Seu Time</a>
+        <a href="https://www.google.com" target="_blank" rel="noopener" class="btn btn-outline">Reservar Quadra →</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>6</strong><span>MODALIDADES</span></div>
+        <div><strong>5.1K+</strong><span>NA COMUNIDADE</span></div>
+        <div><strong>6-99</strong><span>PRA TODA IDADE</span></div>
+      </div>
+    </div>
+    <div class="hero-emblem">
+      <svg class="speed-lines" viewBox="0 0 420 420" fill="none">
+        <circle cx="210" cy="210" r="205" stroke="#F68B1F" stroke-width="1" stroke-dasharray="2 14" opacity=".5"/>
+        <circle cx="210" cy="210" r="190" stroke="#FFC300" stroke-width="1" stroke-dasharray="1 10" opacity=".3"/>
+      </svg>
+      <div class="hero-emblem-orbit"></div>
+      <div class="emblem-ring">
+        <div class="emblem-core">
+          <h3>BOLA<br>PRA <span>FRENTE</span></h3>
+          <p>ESPORTE · COMUNIDADE</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>ROLA A TELA</span><span class="line"></span></div>
+</section>
+
+<!-- ===== SERVIÇOS ===== -->
+<section id="servicos" class="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">O que a gente tem</div>
+      <h2>Muito mais que uma quadra.</h2>
+      <p>Um complexo pensado pra você jogar, treinar, aprender e comemorar — do futebol de domingo ao torneio de beach tennis.</p>
+    </div>
+    <div class="service-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3.5 2.5-1.3 4.1H9.8L8.5 9.5 12 7z"/><path d="M12 3v4M4.5 8.5l3.3 1M19.5 8.5l-3.3 1M6 18l3-4.4M18 18l-3-4.4"/></svg></div>
+        <h3>Futebol Society</h3>
+        <p>Quadras prontas pro rachão da semana, com iluminação completa pra jogar até tarde.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 12h18M8 6v12M16 6v12"/></svg></div>
+        <h3>Campo Sintético</h3>
+        <p>Grama sintética de alta performance, mesma sensação de jogar no campo profissional.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c3-2 5-2 9-2s6 0 9 2"/><circle cx="12" cy="9" r="5"/></svg></div>
+        <h3>Quadra de Areia</h3>
+        <p>Areia própria pra futevôlei e peladinha de fim de semana com os amigos.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 12a8 4 0 0116 0M4 12a8 4 0 0016 0"/><path d="M12 4v16"/></svg></div>
+        <h3>Beach Tennis</h3>
+        <p>Quadras oficiais e horários livres pra você marcar aquela partida decisiva.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M3 15h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Vôlei</h3>
+        <p>Estrutura completa pra times e escolinhas de vôlei treinarem em qualquer nível.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M5 19l1-2M19 19l-1-2"/></svg></div>
+        <h3>Escolinha de Futebol</h3>
+        <p>Treinos pra criançada aprender, se divertir e crescer dentro de campo.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ESTRUTURA (dark band) ===== -->
+<section id="estrutura" class="estrutura">
+  <div class="container light-on-dark">
+    <div class="section-head reveal">
+      <div class="eyebrow">Estrutura completa</div>
+      <h2>Preparado pra ficar o dia todo.</h2>
+      <p>Depois do jogo, o rolê continua. Vestiário, churrasqueira, telão pro jogo do seu time e bebedouro sempre à mão.</p>
+    </div>
+    <div class="estrutura-grid reveal">
+      <div class="estrutura-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>
+        <h4>Vestiários</h4>
+      </div>
+      <div class="estrutura-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 3-3 4-3 8a6 6 0 0012 0c0-2-1-3-2-4 0 2-1 3-2 2 1-3-1-5-2-6 0 2-1 3-3 0z"/><path d="M6 21h6"/></svg>
+        <h4>Bebedouro</h4>
+      </div>
+      <div class="estrutura-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="9" rx="1"/><path d="M7 11V8a5 5 0 0110 0v3M3 15h18"/></svg>
+        <h4>Churrasqueira</h4>
+      </div>
+      <div class="estrutura-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="1.5"/><path d="M9 21h6M12 18v3"/></svg>
+        <h4>Telão</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ESCOLINHA ===== -->
+<section id="escolinha" class="escolinha">
+  <div class="container">
+    <div class="split reveal">
+      <div class="split-media">
+        <div class="badge-mini">
+          <strong>+150</strong>
+          <span>ALUNOS NA ESCOLINHA</span>
+        </div>
+      </div>
+      <div class="split-text">
+        <div class="eyebrow">Escolinha de Futebol</div>
+        <h2>Onde os campeões começam.</h2>
+        <p>Aulas pra crianças e jovens com professores dedicados, num ambiente seguro e divertido — o primeiro passo pra formar atletas e, acima de tudo, amigos.</p>
+        <ul>
+          <li><span class="dot"></span> Turmas por faixa etária, do iniciante ao avançado</li>
+          <li><span class="dot"></span> Foco em fundamentos, disciplina e trabalho em equipe</li>
+          <li><span class="dot"></span> Eventos e amistosos entre as turmas</li>
+        </ul>
+        <a href="https://www.google.com" target="_blank" rel="noopener" class="btn btn-primary">Matricular Meu Filho</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENTOS / EMPRESAS ===== -->
+<section id="eventos" class="eventos">
+  <div class="container">
+    <div class="eventos-grid">
+      <div class="reveal">
+        <div class="eyebrow">Eventos & Confraternizações</div>
+        <h2 style="font-size:clamp(30px,4vw,46px); margin-bottom:22px;">Seu evento com a energia de um jogo decisivo.</h2>
+        <p style="color:var(--cinza-texto); font-size:16px; line-height:1.75; max-width:480px; margin-bottom:30px;">Aniversário, confraternização de empresa, torneio entre amigos — a estrutura completa fica à disposição pra sua turma jogar e comemorar no mesmo lugar.</p>
+        <a href="https://www.google.com" target="_blank" rel="noopener" class="btn btn-outline-dark">Falar Sobre Meu Evento →</a>
+      </div>
+      <div class="eventos-cards reveal">
+        <div class="eventos-card">
+          <span class="num">01</span>
+          <div><h4>Grupos de Amigos</h4><p>Reserve quadras e churrasqueira pro seu rachão de fim de semana.</p></div>
+        </div>
+        <div class="eventos-card">
+          <span class="num">02</span>
+          <div><h4>Empresas</h4><p>Aluguel de espaço completo pra confraternizações e torneios corporativos.</p></div>
+        </div>
+        <div class="eventos-card">
+          <span class="num">03</span>
+          <div><h4>Aniversários</h4><p>Telão, churrasqueira e quadra reservada pra festejar em grande estilo.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA STRIPE ===== -->
+<section class="cta-stripe">
+  <div class="container">
+    <h2>Partiu futebol?<br>Chama o time.</h2>
+    <div class="cta-stripe-actions">
+      <a href="https://www.google.com" target="_blank" rel="noopener" class="btn btn-primary">Reservar Agora</a>
+      <a href="#horarios" class="btn btn-outline-dark">Ver Horários</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HORÁRIOS ===== -->
+<section id="horarios" class="horarios">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Funcionamento</div>
+      <h2>Bola rolando todo dia.</h2>
+    </div>
+    <div class="horarios-grid reveal">
+      <div class="horario-card"><span class="day">Segunda a Sexta</span><span class="time">07h — 23h</span></div>
+      <div class="horario-card"><span class="day">Sábado</span><span class="time">08h — 23h</span></div>
+      <div class="horario-card"><span class="day">Domingo</span><span class="time">08h — 20h</span></div>
+      <div class="horario-card"><span class="day">Feriados</span><span class="time">09h — 20h</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL ===== -->
+<section class="social">
+  <div class="container">
+    <div class="social-head reveal">
+      <div class="social-handle">
+        <span class="ring"><div>B</div></span>
+        <div>
+          <strong>@bola.prafrente_</strong>
+          <span>5.112 seguidores · Vem fazer parte</span>
+        </div>
+      </div>
+      <a href="https://www.google.com" target="_blank" rel="noopener" class="btn btn-outline">Seguir no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER / CONTATO ===== -->
+<footer id="contato">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-text" style="color:#fff;">BOLA<br>PRA <span style="color:var(--laranja);">FRENTE</span></div>
+        <p>Centro esportivo completo — futebol, areia, beach tennis, vôlei e muito mais. Vem jogar com a gente.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explorar</h5>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#estrutura">Estrutura</a></li>
+          <li><a href="#escolinha">Escolinha</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Horários</h5>
+        <ul>
+          <li>Seg–Sex · 07h–23h</li>
+          <li>Sábado · 08h–23h</li>
+          <li>Domingo · 08h–20h</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Fala com a gente</h5>
+        <ul>
+          <li><a href="https://api.whatsapp.com/send?phone=5521959490442" target="_blank" rel="noopener">WhatsApp · Reservas</a></li>
+          <li><a href="#">@bola.prafrente_</a></li>
+        </ul>
+        <div class="footer-socials" style="margin-top:20px;">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Bola Pra Frente. Todos os direitos reservados.</span>
+      <span>Esporte · Diversão · Desenvolvimento · Comunidade</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
